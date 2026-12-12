@@ -1,0 +1,48 @@
+
+plugins {
+    id 'java'
+    id 'io.qameta.allure' version '4.3.0'
+}
+
+group = 'com.automation'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+
+    dependencies {
+        testImplementation 'org.seleniumhq.selenium:selenium-java:4.54.0'
+        testImplementation 'org.testng:testng:7.12.0'
+
+        // Allure TestNG integration
+        testImplementation 'io.qameta.allure:allure-testng:2.32.0'
+
+        // Logging
+        testImplementation 'org.apache.logging.log4j:log4j-api:2.25.2'
+        testImplementation 'org.apache.logging.log4j:log4j-core:2.25.2'
+    }
+
+test {
+    useTestNG {
+        suites 'src/test/resources/testng.xml'
+    }
+
+    testLogging {
+        events "passed", "failed", "skipped"
+        exceptionFormat "full"
+        showStandardStreams = true
+    }
+}
+
+// Allure report configuration
+allure {
+    version = '2.42.1'
+}

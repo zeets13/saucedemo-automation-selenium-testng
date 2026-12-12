@@ -1,0 +1,16 @@
+
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Selenium Automation Suite">
+
+    <test name="UI Automation Tests">
+
+        <classes>
+            <class name="testrunner.LoginTestRunner"/>
+            <class name="testrunner.CartTestRunner"/>
+            <class name="testrunner.CheckoutTestRunner"/>
+        </classes>
+
+    </test>
+
+</suite>
